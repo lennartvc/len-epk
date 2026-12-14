@@ -36,7 +36,7 @@ nav .links a{text-decoration:none;white-space:nowrap;padding:8px 0;flex:none}
 nav .links a:hover{color:var(--sun)}
 @media(max-width:420px){nav .links{font-size:13px}nav b{font-size:17px}nav .wrap{gap:12px}}
 </style>
-<nav><div class="wrap"><b>LEN</b><div class="links"><a href="#about">About</a><a href="#music">Music</a><a href="#gigs">Gigs</a><a href="#tech">Tech</a><a href="#booking">Booking</a></div></div></nav>
+<nav><div class="wrap"><b>LEN</b><div class="links"><a href="#watch">Watch</a><a href="#about">About</a><a href="#music">Music</a><a href="#gigs">Gigs</a><a href="#tech">Tech</a><a href="#booking">Booking</a></div></div></nav>
 
 <style>
 .hero{background:var(--coral);color:var(--plum);padding:0;overflow:hidden}
@@ -59,7 +59,7 @@ nav .links a:hover{color:var(--sun)}
     <p class="role">DJ · London · originally from Germany</p>
     <p style="font-size:18px;max-width:30em;margin:0">Melodic, uplifting, vocal-led sets that keep a room moving and smiling.</p>
     <div class="tags"><span>Tech House</span><span>Indie Dance / Indie Tech</span><span>Melodic House</span><span>Disco</span></div>
-    <div class="cta"><a class="btn solid" href="#music">Listen</a><a class="btn" href="#booking">Book LEN</a></div>
+    <div class="cta"><a class="btn solid" href="#watch">Watch a set</a><a class="btn" href="#booking">Book LEN</a></div>
   </div>
   <svg viewBox="0 0 400 400" role="img" aria-label="Illustration: a setting sun over a pulsing waveform">
     <defs><clipPath id="c"><circle cx="200" cy="200" r="190"/></clipPath></defs>
@@ -72,6 +72,24 @@ nav .links a:hover{color:var(--sun)}
     <circle cx="200" cy="200" r="190" fill="none" stroke="#2a0f17" stroke-width="6"/>
   </svg>
 </div></header>
+
+<style>
+.watch{background:var(--plum);color:#fbe9e1;padding-top:clamp(40px,6vw,72px)}
+.watch .lead{color:#c9a9ae;margin:-6px 0 24px}
+.vgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.vgrid .side{display:grid;gap:16px;align-content:start}
+.v{margin:0}
+.v .frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#3a1f29}
+.v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v figcaption{margin-top:8px;font-weight:700;font-size:15px}
+.v figcaption span{display:block;color:#c9a9ae;font-weight:600;font-size:13px}
+@media(max-width:760px){.vgrid{grid-template-columns:1fr}}
+</style>
+<section class="watch" id="watch"><div class="wrap">
+  <h2>Watch</h2>
+  <p class="lead">Recent sets from <a href="https://www.youtube.com/@len_sound" rel="noopener" target="_blank">youtube.com/@len_sound</a>.</p>
+  <div class="vgrid" id="vgrid"></div>
+</div></section>
 
 <style>
 .about .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
@@ -88,7 +106,7 @@ nav .links a:hover{color:var(--sun)}
   <div>
     <h2>About</h2>
     <p>LEN is a London-based DJ, originally from Germany, whose sets live where tech house meets indie dance: melodic, uplifting and vocal-led, with the groove of a club and the warmth of a sunset terrace. Expect vocal hooks, driving grooves and a disco-tinged lightness that keeps the energy up.</p>
-    <p>He has played E1, Simmons Shoreditch, Breakfast FM at Bread &amp; Butter Lounge in Shoreditch, Patchouli Social at Folklore Hoxton and poolside at Ryan Lolas in Ibiza, plus radio sets on MISSION Radio and EXT Radio. Across those dates he has covered melodic, tech, indie, afro and organic house.</p>
+    <p>He has played E1 London, Simmons Shoreditch, Breakfast FM at Bread &amp; Butter Lounge in Shoreditch, Patchouli Social at Folklore Hoxton and poolside at Ryan Lolas in Ibiza, plus radio sets on MISSION Radio and EXT Radio. Across those dates he has covered melodic, tech, indie, afro and organic house.</p>
   </div>
   <aside class="facts">
     <dl>
@@ -116,24 +134,32 @@ nav .links a:hover{color:var(--sun)}
 .chan a:hover{border-color:var(--coral)}
 .chan b{font-family:Unbounded,sans-serif;font-size:20px;color:var(--sun)}
 .chan span{color:#c9a9ae;font-size:15px}
+.igh{font-size:22px;margin:40px 0 16px}
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.ig .instagram-media{min-width:0!important;width:100%!important;max-width:100%!important;margin:0!important}
+.ig a.fallback{display:block;padding:20px;border-radius:16px;background:#3a1f29;text-decoration:none;font-weight:700}
 </style>
 <section class="music" id="music"><div class="wrap">
   <h2>Music</h2>
-  <p class="lead">Listen on SoundCloud; watch on YouTube and Instagram.</p>
+  <p class="lead">Mixes on SoundCloud; more clips on Instagram.</p>
   <div class="player" id="player" hidden></div>
   <div class="chan">
     <a href="https://soundcloud.com/len_sound" rel="noopener" target="_blank"><b>SoundCloud</b><span>soundcloud.com/len_sound</span></a>
     <a href="https://www.youtube.com/@len_sound" rel="noopener" target="_blank"><b>YouTube</b><span>youtube.com/@len_sound</span></a>
     <a href="https://www.instagram.com/len_sound" rel="noopener" target="_blank"><b>Instagram</b><span>@len_sound</span></a>
   </div>
+  <h3 class="igh">On Instagram</h3>
+  <div class="ig" id="ig"></div>
 </div></section>
 
 <style>
-.gigs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px}
-.gigs li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.gigs li b{font-size:18px}.gigs li small{display:block;color:var(--soft);font-size:14px;font-weight:600}
-.gigs .g{flex:none;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--coral);color:#2a0f17}
-.gigs .g.r{background:var(--sun)}
+.gigs ul{list-style:none;margin:0;padding:0;max-width:860px;border-top:2px solid var(--ink)}
+.gigs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.gigs li b{font-size:18px;font-weight:700}
+.gigs li .w{grid-column:1;color:var(--soft);font-size:14px;font-weight:600}
+.gigs li .g{grid-column:2;grid-row:1;color:var(--soft);font-size:14px;font-weight:600;text-align:right}
+.gigs li .yt{grid-column:2;grid-row:2;font-size:14px;font-weight:700;color:var(--coral);text-decoration:none;text-align:right}
+.gigs li .yt:hover{text-decoration:underline}
 </style>
 <section class="gigs" id="gigs"><div class="wrap">
   <h2>Played at</h2>
@@ -186,19 +212,31 @@ footer a{color:#fbe9e1}
 
 <script>
 {
-  // Gig history: [name, where, genre]
+  // YouTube sets: [videoId, title, where]
+  const vids=[
+    ['Sak8CE0Zqfc','Upbeat House DJ Set','E1 London'],
+    ['UrWrypy491Q','Peak Time Tech House DJ Set','EXT Radio London'],
+    ['IEvXyMqHxIE','Afternoon Coffee & Melodic House','Bread & Butter London']
+  ];
+  // Gig history: [name, where, genre, YouTube videoId or '']
   const gigs=[
-    ['E1','','Melodic House'],
-    ['Simmons','Shoreditch','Afro House'],
-    ['Breakfast FM @ Bread & Butter Lounge','Shoreditch','Melodic House'],
-    ['Patchouli Social @ Folklore','Hoxton','Organic House'],
-    ['MISSION Radio','Radio','Indie House'],
-    ['EXT Radio','Radio','Tech House'],
-    ['Poolside @ Ryan Lolas','Ibiza','House']
+    ['E1','London','Melodic House','Sak8CE0Zqfc'],
+    ['EXT Radio','Radio · London','Tech House','UrWrypy491Q'],
+    ['Breakfast FM @ Bread & Butter Lounge','Shoreditch','Melodic House','IEvXyMqHxIE'],
+    ['Simmons','Shoreditch','Afro House',''],
+    ['Patchouli Social @ Folklore','Hoxton','Organic House',''],
+    ['MISSION Radio','Radio','Indie House',''],
+    ['Poolside @ Ryan Lolas','Ibiza','House','']
+  ];
+  // Instagram posts to embed (public post URLs)
+  const posts=[
+    'https://www.instagram.com/p/DbisfHxDb2i/',
+    'https://www.instagram.com/p/DgswGypDdjr/',
+    'https://www.instagram.com/p/DgvOk9njTLM/'
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('giglist').innerHTML=gigs.map(([v,w,g])=>
-    `<li><div><b>${esc(v)}</b>${w?`<small>${esc(w)}</small>`:''}</div><span class="g${w==='Radio'?' r':''}">${esc(g)}</span></li>`).join('');
+  document.getElementById('giglist').innerHTML=gigs.map(([v,w,g,y])=>
+    `<li><b>${esc(v)}</b><span class="g">${esc(g)}</span><span class="w">${esc(w)}</span>${y?`<a class="yt" href="https://www.youtube.com/watch?v=${esc(y)}" rel="noopener" target="_blank">Watch set</a>`:''}</li>`).join('');
 
   // Waveform bars in the hero illustration
   const n=24,bw=400/n;let h='';
@@ -210,6 +248,15 @@ footer a{color:#fbe9e1}
   // Inside the claude.ai viewer, third-party players are blocked, so the link cards are shown instead.
   const host=location.hostname;
   const canEmbed=host && !/claude|anthropic/i.test(host);
+  const fig=([id,t,w])=>`<figure class="v"><div class="frame">${canEmbed?`<iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0" title="${esc(t)} — ${esc(w)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`:''}</div><figcaption><a href="https://www.youtube.com/watch?v=${esc(id)}" rel="noopener" target="_blank">${esc(t)}</a><span>${esc(w)}</span></figcaption></figure>`;
+  document.getElementById('vgrid').innerHTML=fig(vids[0])+`<div class="side">${vids.slice(1).map(fig).join('')}</div>`;
+  const ig=document.getElementById('ig');
+  if(canEmbed){
+    ig.innerHTML=posts.map(u=>`<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed" data-instgrm-version="14"><a href="${esc(u)}" rel="noopener" target="_blank">View this post on Instagram</a></blockquote>`).join('');
+    const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';document.body.appendChild(s);
+  }else{
+    ig.innerHTML=posts.map((u,i)=>`<a class="fallback" href="${esc(u)}" rel="noopener" target="_blank">Instagram post ${i+1} →</a>`).join('');
+  }
   if(canEmbed){
     const p=document.getElementById('player');
     p.innerHTML='<iframe title="LEN on SoundCloud" allow="autoplay" loading="lazy" src="https://w.soundcloud.com/player/?url='+encodeURIComponent('https://soundcloud.com/len_sound')+'&color=%23ff5a3c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=true"></iframe>';

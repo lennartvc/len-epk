@@ -87,7 +87,7 @@ nav .links a:hover{color:var(--sun)}
 </style>
 <section class="watch" id="watch"><div class="wrap">
   <h2>Watch</h2>
-  <p class="lead">Recent sets from <a href="https://www.youtube.com/@len_sound" rel="noopener" target="_blank">youtube.com/@len_sound</a>.</p>
+  <p class="lead">Sets from <a href="https://www.youtube.com/@len_sound" rel="noopener" target="_blank">youtube.com/@len_sound</a>.</p>
   <div class="vgrid" id="vgrid"></div>
 </div></section>
 
@@ -158,8 +158,7 @@ nav .links a:hover{color:var(--sun)}
 .gigs li b{font-size:18px;font-weight:700}
 .gigs li .w{grid-column:1;color:var(--soft);font-size:14px;font-weight:600}
 .gigs li .g{grid-column:2;grid-row:1;color:var(--soft);font-size:14px;font-weight:600;text-align:right}
-.gigs li .yt{grid-column:2;grid-row:2;font-size:14px;font-weight:700;color:var(--coral);text-decoration:none;text-align:right}
-.gigs li .yt:hover{text-decoration:underline}
+.gigs li .yt{grid-column:2;grid-row:2;font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px;text-align:right}
 </style>
 <section class="gigs" id="gigs"><div class="wrap">
   <h2>Played at</h2>
@@ -236,7 +235,7 @@ footer a{color:#fbe9e1}
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('giglist').innerHTML=gigs.map(([v,w,g,y])=>
-    `<li><b>${esc(v)}</b><span class="g">${esc(g)}</span><span class="w">${esc(w)}</span>${y?`<a class="yt" href="https://www.youtube.com/watch?v=${esc(y)}" rel="noopener" target="_blank">Watch set</a>`:''}</li>`).join('');
+    `<li><b>${esc(v)}</b><span class="g">${esc(g)}</span><span class="w">${esc(w)}</span>${y?`<a class="yt" href="https://www.youtube.com/watch?v=${esc(y)}" rel="noopener" target="_blank" aria-label="Watch set: ${esc(v)} (YouTube)">Watch set</a>`:''}</li>`).join('');
 
   // Waveform bars in the hero illustration
   const n=24,bw=400/n;let h='';
@@ -248,14 +247,14 @@ footer a{color:#fbe9e1}
   // Inside the claude.ai viewer, third-party players are blocked, so the link cards are shown instead.
   const host=location.hostname;
   const canEmbed=host && !/claude|anthropic/i.test(host);
-  const fig=([id,t,w])=>`<figure class="v"><div class="frame">${canEmbed?`<iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0" title="${esc(t)} — ${esc(w)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`:''}</div><figcaption><a href="https://www.youtube.com/watch?v=${esc(id)}" rel="noopener" target="_blank">${esc(t)}</a><span>${esc(w)}</span></figcaption></figure>`;
+  const fig=([id,t,w])=>`<figure class="v">${canEmbed?`<div class="frame">`:''}${canEmbed?`<iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0" title="${esc(t)} — ${esc(w)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:''}<figcaption><a href="https://www.youtube.com/watch?v=${esc(id)}" rel="noopener" target="_blank">${esc(t)}</a><span>${esc(w)}</span></figcaption></figure>`;
   document.getElementById('vgrid').innerHTML=fig(vids[0])+`<div class="side">${vids.slice(1).map(fig).join('')}</div>`;
   const ig=document.getElementById('ig');
   if(canEmbed){
     ig.innerHTML=posts.map(u=>`<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed" data-instgrm-version="14"><a href="${esc(u)}" rel="noopener" target="_blank">View this post on Instagram</a></blockquote>`).join('');
     const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';document.body.appendChild(s);
   }else{
-    ig.innerHTML=posts.map((u,i)=>`<a class="fallback" href="${esc(u)}" rel="noopener" target="_blank">Instagram post ${i+1} →</a>`).join('');
+    ig.innerHTML=posts.map((u,i)=>`<a class="fallback" href="${esc(u)}" rel="noopener" target="_blank">View post ${i+1} on Instagram (@len_sound) →</a>`).join('');
   }
   if(canEmbed){
     const p=document.getElementById('player');

@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LEN — DJ press kit</title>
 <meta name="claude:search" content="A one-page electronic press kit (EPK) for a London-based DJ playing melodic, uplifting tech house, indie dance, melodic house and disco. Bookers read the bio, watch YouTube sets, listen on SoundCloud, scan past gigs and copy the booking email. Bold display type on coral, cream and plum bands.">
-<meta name="description" content="LEN — London-based DJ. Melodic, uplifting, vocal-led tech house, indie dance, melodic house and disco. Bookings: contact.lensound@gmail.com">
+<meta name="description" content="LEN — London-based DJ playing tech house and indie dance. Available for festivals across Europe in 2027. Bookings: contact.lensound@gmail.com">
 <meta property="og:title" content="LEN — DJ press kit">
-<meta property="og:description" content="Melodic, uplifting, vocal-led tech house, indie dance, melodic house and disco. London.">
+<meta property="og:description" content="Tech house × indie dance DJ from London. Played E1 London, EXT Radio, Ibiza. Available for festivals across Europe in 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lennartvc.github.io/len-epk/">
+<meta property="og:image" content="https://lennartvc.github.io/len-epk/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LEN DJing at Bread and Butter, London">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lennartvc.github.io/len-epk/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -47,16 +55,27 @@ nav .links a:hover{color:var(--sun)}
 .hero .tags span{background:var(--plum);color:#fbe9e1;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero .cta .solid{background:var(--plum);color:var(--sun);border-color:var(--plum)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px)}
+.hero .photo{margin:0;align-self:center}
+.hero .photo img{display:block;width:100%;height:auto;aspect-ratio:7/9;object-fit:cover;border-radius:24px;border:4px solid var(--plum)}
+.hero .photo figcaption{font-size:13px;font-weight:600;margin-top:6px;opacity:.8}
+.hero .proof{font-weight:700;margin:0 0 18px;font-size:15px}
+.social{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:18px;font-weight:700;font-size:15px}
+.social a{text-underline-offset:3px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .photo{max-width:420px}}
 </style>
 <main>
 <header class="hero" id="top"><div class="wrap">
   <div>
     <h1>LEN</h1>
     <p class="role">DJ · London · originally from Germany</p>
-    <p style="font-size:18px;max-width:30em;margin:0">Melodic, uplifting, vocal-led sets that keep a room moving and smiling.</p>
-    <div class="tags"><span>Tech House</span><span>Indie Dance / Indie Tech</span><span>Melodic House</span><span>Disco</span></div>
+    <p style="font-size:18px;max-width:30em;margin:0">Tech house × indie dance: melodic, vocal-led sets that keep a room moving and smiling.</p>
+    <div class="tags"><span>Tech House</span><span>Indie Dance / Indie Tech</span></div>
+    <p class="proof">Played E1 London · EXT Radio · MISSION Radio · Ryan Lolas Ibiza</p>
     <div class="cta"><a class="btn solid" href="#watch">Watch a set</a><a class="btn" href="#booking">Book LEN</a></div>
+    <div class="social"><a href="https://www.instagram.com/len_sound" rel="noopener" target="_blank">Instagram</a><a href="https://www.youtube.com/@len_sound" rel="noopener" target="_blank">YouTube</a><a href="https://soundcloud.com/len_sound" rel="noopener" target="_blank">SoundCloud</a></div>
   </div>
+  <figure class="photo"><img src="img/hero-bread-and-butter.jpg" alt="LEN DJing at Bread and Butter, Shoreditch" width="560" height="720"><figcaption>Live at Bread and Butter, Shoreditch</figcaption></figure>
 </div></header>
 
 
@@ -83,13 +102,18 @@ nav .links a:hover{color:var(--sun)}
       <dt>Based</dt><dd>London, UK</dd>
       <dt>From</dt><dd>Germany</dd>
       <dt>Sound</dt><dd>Melodic · uplifting · upbeat · vocal</dd>
-      <dt>Genres</dt><dd>Tech House, Indie Dance / Indie Tech, Melodic House, Disco</dd>
-      <dt>Also plays</dt><dd>Afro House, Organic House</dd>
-      <dt>Booth</dt><dd>CDJ</dd>
+      <dt>Genres</dt><dd>Tech House, Indie Dance / Indie Tech</dd>
+      <dt>Also plays</dt><dd>Melodic House, Disco, Afro House, Organic House</dd>
+      <dt>Rider</dt><dd>2× Pioneer CDJ-3000 or CDJ-2000NXS2, DJM-900NXS2 / DJM-A9 or equivalent; plays from USB, no laptop needed</dd>
+      <dt>Festivals</dt><dd>Available across Europe in 2027</dd>
     </dl>
     <div class="short"><small>Short bio, for listings</small>
-      <span id="shortbio">LEN is a London-based DJ, originally from Germany, playing melodic, uplifting and vocal-led tech house, indie dance, melodic house and disco.</span><br>
-      <button class="btn copy" data-copy="shortbio" type="button">Copy short bio</button><div class="msg" aria-live="polite"></div>
+      <span id="shortbio">LEN is a London-based DJ, originally from Germany, playing melodic, uplifting and vocal-led tech house and indie dance.</span><br>
+      <button class="btn copy" data-copy="shortbio" data-label="Copy short bio" type="button">Copy short bio</button><div class="msg" aria-live="polite"></div>
+    </div>
+    <div class="short" lang="de"><small>Kurzbio (Deutsch)</small>
+      <span id="shortbio-de">LEN ist ein DJ aus Deutschland mit Basis in London. Er spielt melodischen, mitreißenden Tech House und Indie Dance mit starken Vocals.</span><br>
+      <button class="btn copy" data-copy="shortbio-de" data-label="Kurzbio kopieren" type="button">Kurzbio kopieren</button><div class="msg" aria-live="polite"></div>
     </div>
   </aside>
 </div></section>
@@ -108,7 +132,7 @@ nav .links a:hover{color:var(--sun)}
 </style>
 <section class="watch" id="watch"><div class="wrap">
   <h2>YouTube</h2>
-  <p class="lead">Sets from <a href="https://www.youtube.com/@len_sound" rel="noopener" target="_blank">youtube.com/@len_sound</a>.</p>
+  <p class="lead">Latest: <b id="latest"></b>. All sets on <a href="https://www.youtube.com/@len_sound" rel="noopener" target="_blank">youtube.com/@len_sound</a>.</p>
   <div class="vgrid" id="vgrid"></div>
 </div></section>
 
@@ -139,11 +163,14 @@ nav .links a:hover{color:var(--sun)}
 .gigs li b{font-size:18px;font-weight:700}
 .gigs li .w{grid-column:1;color:var(--soft);font-size:14px;font-weight:600}
 .gigs li .g{grid-column:2;grid-row:1;color:var(--soft);font-size:14px;font-weight:600;text-align:right}
+.gigs .when{color:var(--soft);font-weight:600;font-size:14px;margin-left:8px}
+#upcoming{margin:0 0 20px;padding:14px 18px;border-radius:14px;background:var(--coral);color:var(--plum);font-weight:700;max-width:860px}
 .gigs li .yt{grid-column:2;grid-row:2;font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px;text-align:right}
 </style>
 <section class="gigs" id="gigs"><div class="wrap">
   <h2>Played at</h2>
-  <ul id="giglist"></ul>
+    <div id="upcoming" hidden></div>
+    <ul id="giglist"></ul>
 </div></section>
 
 
@@ -161,7 +188,9 @@ nav .links a:hover{color:var(--sun)}
 <section class="booking" id="booking"><div class="wrap">
   <div>
     <h2>Booking</h2>
-    <p>Clubs, bars, residencies and sports events in London, and festivals across Europe.</p>
+    <p>Festivals across Europe in 2027, plus clubs, bars, residencies and events in London.</p>
+    <p style="margin-top:12px">Based in London: easy to fly from Heathrow, Gatwick, Stansted and Luton. Speaks English and German.</p>
+    <p style="margin-top:16px"><a class="btn" href="LEN-EPK.pdf" download>Download one-page EPK (PDF)</a></p>
   </div>
   <div>
     <a class="mail" href="mailto:contact.lensound@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20LEN" id="mail">contact.lensound@gmail.com</a>
@@ -186,9 +215,13 @@ footer a{color:#fbe9e1}
     ['UrWrypy491Q','Peak Time Tech House DJ Set','EXT Radio London'],
     ['IEvXyMqHxIE','Afternoon Coffee & Melodic House','Bread & Butter London']
   ];
-  // Gig history: [name, where, genre, YouTube videoId or '']
+  // Latest set shown first in the YouTube section: [title, where, when, videoId]. Swap in each new episode or set.
+  const latest=['Upbeat House DJ Set','E1 London','Dec 2026','Sak8CE0Zqfc'];
+  // Upcoming gigs: [name, where, date]. Leave empty to hide the box.
+  const upcoming=[];
+  // Gig history: [name, where, genre, YouTube videoId or '', 'Mon YYYY' or '']
   const gigs=[
-    ['E1','London','Melodic House','Sak8CE0Zqfc'],
+    ['E1','London','Upbeat House','Sak8CE0Zqfc','Dec 2026'],
     ['EXT Radio','London Radio','Tech House','UrWrypy491Q'],
     ['Bread and Butter','Shoreditch','Melodic House','IEvXyMqHxIE'],
     ['Simmons','Shoreditch','Afro House',''],
@@ -197,10 +230,12 @@ footer a{color:#fbe9e1}
     ['Poolside @ Ryan Lolas','Ibiza','House','']
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('giglist').innerHTML=gigs.map(([v,w,g,y])=>
-    `<li><b>${esc(v)}</b><span class="g">${esc(g)}</span><span class="w">${esc(w)}</span>${y?`<a class="yt" href="https://www.youtube.com/watch?v=${esc(y)}" rel="noopener" target="_blank" aria-label="Watch set: ${esc(v)} (YouTube)">Watch set</a>`:''}</li>`).join('');
+  document.getElementById('giglist').innerHTML=gigs.map(([v,w,g,y,d])=>
+    `<li><b>${esc(v)}${d?`<span class="when">${esc(d)}</span>`:''}</b><span class="g">${esc(g)}</span><span class="w">${esc(w)}</span>${y?`<a class="yt" href="https://www.youtube.com/watch?v=${esc(y)}" rel="noopener" target="_blank" aria-label="Watch set: ${esc(v)} (YouTube)">Watch set</a>`:''}</li>`).join('');
 
 
+  document.getElementById('latest').innerHTML=`<a href="https://www.youtube.com/watch?v=${esc(latest[3])}" rel="noopener" target="_blank">${esc(latest[0])}, ${esc(latest[1])}</a> (${esc(latest[2])})`;
+  if(upcoming.length){const u=document.getElementById('upcoming');u.innerHTML='Next: '+upcoming.map(([n,w,d])=>`${esc(n)}, ${esc(w)} · ${esc(d)}`).join(' &nbsp;|&nbsp; ');u.hidden=false;}
   // Live SoundCloud player: only where embeds are allowed (e.g. GitHub Pages / your own domain).
   // Inside the claude.ai viewer, third-party players are blocked, so the link cards are shown instead.
   const host=location.hostname;
@@ -216,7 +251,7 @@ footer a{color:#fbe9e1}
   // Copy buttons
   document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
     const t=document.getElementById(b.dataset.copy).textContent.trim();
-    try{await navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(()=>b.textContent=b.dataset.copy==='mail'?'Copy email':'Copy short bio',1800);}
+    try{await navigator.clipboard.writeText(t);b.textContent=b.closest('[lang=de]')?'Kopiert':'Copied';setTimeout(()=>b.textContent=b.dataset.label||'Copy email',1800);}
     catch(e){const m=b.parentElement.querySelector('.msg')||b.parentElement.parentElement.querySelector('.msg');if(m)m.textContent='Select and copy: '+t;}
   }));
 }

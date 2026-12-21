@@ -95,12 +95,13 @@ nav .links a:hover{color:var(--sun)}
   <div>
     <h2>About</h2>
     <p>LEN is a London-based DJ, originally from Germany, whose sets live where tech house meets indie dance: melodic, uplifting and vocal-led, with the groove of a club and the warmth of a sunset terrace. Expect vocal hooks, driving grooves and a disco-tinged lightness that keeps the energy up.</p>
-    <p>He has played E1 London, Simmons Shoreditch, Bread and Butter in Shoreditch, Patchouli Social at Folklore Hoxton and poolside at Ryan Lolas in Ibiza, plus radio sets on MISSION Radio and EXT Radio. Across those dates he has covered melodic, tech, indie, afro and organic house.</p>
+    <p>He has played E1 London, Simmons Shoreditch, Bread and Butter in Shoreditch, Patchouli Deep in Hoxton and poolside at Ryan Lolas in Ibiza, plus radio sets on MISSION Radio and EXT Radio. Across those dates he has covered melodic, tech, indie, afro and organic house.</p>
   </div>
   <aside class="facts">
     <dl>
       <dt>Based</dt><dd>London, UK</dd>
       <dt>From</dt><dd>Germany</dd>
+      <dt>Training</dt><dd>London Sound Academy, graduated July 2026</dd>
       <dt>Sound</dt><dd>Melodic · uplifting · upbeat · vocal</dd>
       <dt>Genres</dt><dd>Tech House, Indie Dance / Indie Tech</dd>
       <dt>Also plays</dt><dd>Melodic House, Disco, Afro House, Organic House</dd>
@@ -222,12 +223,12 @@ footer a{color:#fbe9e1}
   // Gig history: [name, where, genre, YouTube videoId or '', 'Mon YYYY' or '']
   const gigs=[
     ['E1','London','Upbeat House','Sak8CE0Zqfc','Dec 2026'],
-    ['EXT Radio','London Radio','Tech House','UrWrypy491Q'],
-    ['Bread and Butter','Shoreditch','Melodic House','IEvXyMqHxIE'],
-    ['Simmons','Shoreditch','Afro House',''],
-    ['Patchouli Social @ Folklore','Hoxton','Organic House',''],
-    ['MISSION Radio','London Radio','Indie House',''],
-    ['Poolside @ Ryan Lolas','Ibiza','House','']
+    ['MISSION Radio','London Radio','Indie House','','Dec 2026'],
+    ['EXT Radio','London Radio','Tech House','UrWrypy491Q','Oct 2026'],
+    ['Bread and Butter','Shoreditch','Melodic House','IEvXyMqHxIE','Sep 2026'],
+    ['Simmons','Shoreditch','Afro House','','Sep 2026'],
+    ['Patchouli Deep','Hoxton','Organic House','','Aug 2026'],
+    ['Ryan Lolas (pool party)','Ibiza','House','','Jul 2026']
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('giglist').innerHTML=gigs.map(([v,w,g,y,d])=>

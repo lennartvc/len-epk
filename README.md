@@ -6,11 +6,11 @@ Edit `index.html` and commit; the site updates within a minute or two.
 ## Keeping it current
 
 In `index.html`, near the bottom:
-- `latest`: the newest set or episode, shown first in the YouTube section.
+- `vids`: the sets in the Watch section, best first.
 - `upcoming`: next gigs. Leave it empty to hide the box.
 - `gigs`: past gigs, with an optional `'Mon YYYY'` date.
 
-Images live in `img/`. `img/og.jpg` (1200×630) is the preview shown when the link is pasted into an email, DM or form. Replace it and `img/hero-bread-and-butter.jpg` with proper press photos when you have them.
+Web images live in `img/` (`og.jpg`, 1200×630, is the link preview). Full-size press photos and the ZIP live in `press/`. Fonts are self-hosted in `fonts/`.
 
 ## One-page PDF
 

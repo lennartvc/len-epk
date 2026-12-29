@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://lennartvc.github.io/len-epk/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LEN DJing at Bread and Butter, London">
+<meta property="og:image:alt" content="LEN, tech house and indie dance DJ, London: black and white portrait in sunglasses">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lennartvc.github.io/len-epk/">
 <style>
@@ -86,7 +86,7 @@ nav .links a:hover{color:var(--sun)}
 </style>
 <section class="watch" id="watch"><div class="wrap">
   <h2>Watch</h2>
-  <p class="lead">Full-length sets, one per sound. More on <a href="https://www.youtube.com/@len_sound" rel="noopener" target="_blank">YouTube</a>.</p>
+  <p class="lead">One set per sound. More on <a href="https://www.youtube.com/@len_sound" rel="noopener" target="_blank">YouTube</a>.</p>
   <div class="vgrid" id="vgrid"></div>
 </div></section>
 
@@ -224,7 +224,7 @@ footer a{color:#fbe9e1}
   // YouTube sets: [videoId, title, where]
   const vids=[
     ['geF86OQYkbo','Indie Dance Set','Live on MISSION Radio, 12 December 2026'],
-    ['UrWrypy491Q','Peak Time Tech House Set','EXT Radio, October 2026'],
+    ['UrWrypy491Q','Peak Time Tech House Set','EXT Radio, London'],
     ['Sak8CE0Zqfc','Upbeat House Set','E1 London, December 2026'],
     ['IEvXyMqHxIE','Afternoon Coffee & Melodic House','Bread and Butter, Shoreditch']
   ];
@@ -260,7 +260,7 @@ footer a{color:#fbe9e1}
   // Copy buttons
   document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
     const t=document.getElementById(b.dataset.copy).textContent.trim();
-    try{await navigator.clipboard.writeText(t);b.textContent=b.closest('[lang=de]')?'Kopiert':'Copied';setTimeout(()=>b.textContent=b.dataset.label||'Copy email',1800);}
+    try{await navigator.clipboard.writeText(t);const ok=b.closest('[lang=de]')?'Kopiert':'Copied';b.textContent=ok;const g=b.parentElement.querySelector('.msg')||b.parentElement.parentElement.querySelector('.msg');if(g){g.textContent=ok;setTimeout(()=>g.textContent='',1800);}setTimeout(()=>b.textContent=b.dataset.label||'Copy email',1800);}
     catch(e){const m=b.parentElement.querySelector('.msg')||b.parentElement.parentElement.querySelector('.msg');if(m)m.textContent='Select and copy: '+t;}
   }));
 }

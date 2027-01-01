@@ -13,8 +13,8 @@ go(){ xcrun simctl openurl "$DEV" "$1"; }
 fin(){ for i in $(seq 1 90); do [ -f "out/$1.json" ] && return; sleep 1; done; echo "timeout $1" >> out/env.txt; }
 B=http://127.0.0.1:8000
 go "$B/new/index.html?name=warm&at=0"; fin warm; sleep 5
-for s in 0 0.3 0.8 1.1 1.6 1.9 2.4 2.65 2.8 3.1 5.5 7.5 9.5; do go "$B/new/index.html?name=at$s&at=$s"; fin "at$s"; sleep 1; xcrun simctl io "$DEV" screenshot "out/at$s.png"; done
-for r in 1 2 3; do for v in old new; do go "$B/$v/index.html?name=$v$r"; fin "$v$r"; done; done
-for h in "" watch music press; do go "https://lennartvc.github.io/len-epk/?t=$h#$h"; sleep 14; xcrun simctl io "$DEV" screenshot "out/live-${h:-top}.png"; done
+for s in 0 0.25 0.5 0.8 1.1 1.6 1.9 2.4 2.65 2.8 3.0 5.5; do go "$B/new/index.html?name=at$s&at=$s"; fin "at$s"; sleep 1; xcrun simctl io "$DEV" screenshot "out/at$s.png"; done
+for r in 1 2; do for v in old new; do go "$B/$v/index.html?name=$v$r"; fin "$v$r"; done; done
+for h in ""; do go "https://lennartvc.github.io/len-epk/?t=$h#$h"; sleep 14; xcrun simctl io "$DEV" screenshot "out/live-${h:-top}.png"; done
 sips -Z 1000 out/*.png >/dev/null
 kill %1

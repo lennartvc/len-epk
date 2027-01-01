@@ -59,7 +59,7 @@ nav .links a:hover{text-decoration:underline}
 
 <style>
 /* Stage: LEN stays put, the words scroll past him. Two copies of the words: navy on the
-   backdrop, lavender on the T-shirt. Masks cut from the photo decide which one shows. */
+   backdrop, lavender on him. A mask cut from the photo decides which one shows. */
 .stage{position:relative;padding:0;--V:1vh;--H:calc(var(--V)*100);--W:calc(var(--H)*.6667);--x:calc(50vw - var(--W)*.53);--y:10px}
 @media(min-width:640px) and (orientation:landscape){.stage{--H:calc(var(--V)*130)}}
 @supports(height:1lvh){.stage{--V:1lvh}}
@@ -69,8 +69,8 @@ nav .links a:hover{text-decoration:underline}
 .scene{transform-origin:50vw calc(var(--y) + var(--H)*.47);will-change:transform}
 .scene img{position:absolute;left:var(--x);top:var(--y);width:var(--W);height:var(--H);max-width:none}
 .ink{pointer-events:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.ink.a{color:var(--d);-webkit-mask-image:linear-gradient(#000,#000),url(img/mask-block.webp);mask-image:linear-gradient(#000,#000),url(img/mask-block.webp);-webkit-mask-size:100% 100%,var(--W) var(--H);mask-size:100% 100%,var(--W) var(--H);-webkit-mask-position:0 0,var(--x) var(--y);mask-position:0 0,var(--x) var(--y);-webkit-mask-composite:xor;mask-composite:exclude}
-.ink.b{color:var(--l);-webkit-mask-image:url(img/mask-shirt.webp);mask-image:url(img/mask-shirt.webp);-webkit-mask-size:var(--W) var(--H);mask-size:var(--W) var(--H);-webkit-mask-position:var(--x) var(--y);mask-position:var(--x) var(--y)}
+.ink.a{color:var(--d);-webkit-mask-image:linear-gradient(#000,#000),url(img/mask-over.webp);mask-image:linear-gradient(#000,#000),url(img/mask-over.webp);-webkit-mask-size:100% 100%,var(--W) var(--H);mask-size:100% 100%,var(--W) var(--H);-webkit-mask-position:0 0,var(--x) var(--y);mask-position:0 0,var(--x) var(--y);-webkit-mask-composite:xor;mask-composite:exclude}
+.ink.b{color:var(--l);-webkit-mask-image:url(img/mask-over.webp);mask-image:url(img/mask-over.webp);-webkit-mask-size:var(--W) var(--H);mask-size:var(--W) var(--H);-webkit-mask-position:var(--x) var(--y);mask-position:var(--x) var(--y)}
 .flow{position:absolute;inset:0;will-change:transform;font:800 9vw/1.02 Unbounded,sans-serif;letter-spacing:-.03em;text-align:center}
 .flow p{position:absolute;left:0;right:0;margin:0;transform:translateY(-50%)}
 .flow p span{display:block;white-space:nowrap;will-change:transform}
@@ -312,7 +312,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
     let dark=false;
     if(!calm && y<stage.offsetHeight){
       flows.forEach((f,k)=>{f.style.transform=`translate3d(0,${-y}px,0)`;
-        rows[k].forEach((r,i)=>{const d=clamp(i*STEP-s,-1,1);f.children[i].style.opacity=clamp((d+.42)/.16)*(i===rows[k].length-1?clamp((2.6-s)/.12):1);r.forEach((el,n)=>el.style.transform=`translate3d(${(n%2?-1:1)*d*26}vw,0,0)`);});});
+        rows[k].forEach((r,i)=>{const d=clamp(i*STEP-s,-1,1);f.children[i].style.opacity=clamp((d+.6)/.16)*(i===rows[k].length-1?clamp((2.6-s)/.12):1);r.forEach((el,n)=>el.style.transform=`translate3d(${(n%2?-1:1)*d*26}vw,0,0)`);});});
       info.style.transform=`translate3d(0,${-y}px,0)`;info.style.opacity=clamp(1-s/.16);info.style.visibility=s>.16?'hidden':'visible';
       const z=clamp((s-2.5)/.43);scene.style.transform=`scale(${1+z*z*9})`;veil.style.opacity=clamp((z-.34)/.4);dark=z>.42;
     }

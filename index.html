@@ -66,6 +66,9 @@ nav .links a:hover{text-decoration:underline}
    Difference maths: #e4e0ff minus lavender = T-shirt navy, minus #15161e = lavender.
    5 .shade   pinned: soft vignette, like the studio backdrop; .veil fades to navy at the end of the zoom */
 .stage{position:relative;padding:0;isolation:isolate;display:grid;--V:1vh;--H:calc(var(--V)*100 + 62px);--W:calc(var(--H)*.6667);--x:calc(50vw - var(--W)*.53);--y:10px}
+@media(min-width:640px) and (orientation:landscape){.stage{--H:calc(var(--V)*130)}}
+@supports(height:1lvh){.stage{--V:1lvh}}
+.js .stage{height:calc(var(--V)*395)}
 .stage>*{grid-area:1/1}
 .pin{position:sticky;top:0;align-self:start;height:calc(var(--V)*100 + 70px);overflow:hidden;pointer-events:none}
 .photo{z-index:1;background:var(--l)}.under{z-index:2;color:#15161e}.wall{z-index:3}.over p{z-index:4;color:#e4e0ff;mix-blend-mode:difference}.shade{z-index:5;background:radial-gradient(ellipse 80% 75% at 54% 42%,rgba(27,30,41,0) 45%,rgba(27,30,41,.13) 100%)}.veil{z-index:5;background:var(--d);opacity:0}

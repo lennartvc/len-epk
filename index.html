@@ -61,20 +61,17 @@ nav .links a:hover{text-decoration:underline}
 /* Stage, bottom to top. The words are ordinary page content, so the phone scrolls them itself:
    1 .photo   pinned: backdrop and LEN
    2 .under   words in navy
-   3 .wall    pinned: the same backdrop with a LEN-shaped hole, so 2 only shows on him
+   3 .wall    pinned: plain lavender with a LEN-shaped hole, so 2 only shows on him
    4 .over    the same words, blended by difference: navy on the backdrop, lavender on him
    Difference maths: #e4e0ff minus lavender = T-shirt navy, minus #15161e = lavender.
-   5 .veil    pinned: fades to navy at the end of the zoom */
-.stage{position:relative;padding:0;isolation:isolate;display:grid;--V:1vh;--H:calc(var(--V)*100);--W:calc(var(--H)*.6667);--x:calc(50vw - var(--W)*.53);--y:10px;--back:radial-gradient(ellipse 75% 72% at 54% 42%,#d1cce3 0,#cbc6dd 55%,#c0bbd2 100%)}
-@media(min-width:640px) and (orientation:landscape){.stage{--H:calc(var(--V)*130)}}
-@supports(height:1lvh){.stage{--V:1lvh}}
-.js .stage{height:calc(var(--V)*395)}
+   5 .shade   pinned: soft vignette, like the studio backdrop; .veil fades to navy at the end of the zoom */
+.stage{position:relative;padding:0;isolation:isolate;display:grid;--V:1vh;--H:calc(var(--V)*100 + 62px);--W:calc(var(--H)*.6667);--x:calc(50vw - var(--W)*.53);--y:10px}
 .stage>*{grid-area:1/1}
-.pin{position:sticky;top:0;align-self:start;height:calc(var(--V)*100);overflow:hidden;pointer-events:none}
-.photo{z-index:1;background:var(--back)}.under{z-index:2;color:#15161e}.wall{z-index:3}.over{z-index:4;color:#e4e0ff;mix-blend-mode:difference}.veil{z-index:5;background:var(--d);opacity:0}
+.pin{position:sticky;top:0;align-self:start;height:calc(var(--V)*100 + 70px);overflow:hidden;pointer-events:none}
+.photo{z-index:1;background:var(--l)}.under{z-index:2;color:#15161e}.wall{z-index:3}.over p{z-index:4;color:#e4e0ff;mix-blend-mode:difference}.shade{z-index:5;background:radial-gradient(ellipse 80% 75% at 54% 42%,rgba(27,30,41,0) 45%,rgba(27,30,41,.13) 100%)}.veil{z-index:5;background:var(--d);opacity:0}
 .scene{position:absolute;inset:0;transform-origin:50vw calc(var(--y) + var(--H)*.47)}
 .scene img{position:absolute;left:var(--x);top:var(--y);width:var(--W);height:var(--H);max-width:none}
-.wall .scene{background:var(--back);-webkit-mask-image:linear-gradient(#000,#000),url(img/mask-figure.webp);mask-image:linear-gradient(#000,#000),url(img/mask-figure.webp);-webkit-mask-size:100% 100%,var(--W) var(--H);mask-size:100% 100%,var(--W) var(--H);-webkit-mask-position:0 0,var(--x) var(--y);mask-position:0 0,var(--x) var(--y);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:xor;mask-composite:exclude}
+.wall .scene{--c:linear-gradient(var(--l),var(--l));background:url(img/wall.webp) var(--x) var(--y)/var(--W) var(--H) no-repeat,var(--c) 0 0/100% 11px no-repeat,var(--c) 0 0/max(0px,calc(var(--x) + 1px)) 100% no-repeat,var(--c) 100% 0/max(0px,calc(100vw - var(--x) - var(--W) + 1px)) 100% no-repeat}
 .flow{position:relative;overflow:hidden;overflow:clip;pointer-events:none;font:800 9vw/1.02 Unbounded,sans-serif;letter-spacing:-.03em;text-align:center}
 .flow p{position:absolute;left:0;right:0;margin:0;transform:translateY(-50%);top:calc(var(--H)*.475 + var(--V)*80*var(--n))}
 .flow p span{display:block;white-space:nowrap}
@@ -115,6 +112,7 @@ html:not(.js) .flow p:not(.name){display:none}
     <p style="--n:2"><span>Supported</span><span>The Menendez</span><span>Brothers</span><span>at E1 London</span></p>
     <p style="--n:3"><span>London clubs</span><span>now. Europe</span><span>in 2027.</span></p>
   </div>
+  <div class="pin shade" aria-hidden="true"></div>
   <div class="pin veil" aria-hidden="true"></div>
   <div class="info"><div class="wrap">
     <div class="col"><p>Tech house × indie dance DJ, London</p><p class="second">Supported The Menendez Brothers at E1 London</p></div>
@@ -313,7 +311,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
   const put=(el,k,v)=>{if(el['_'+k]!==v){el['_'+k]=v;el.style[k]=v;}};
   const measure=()=>{
     const y=scrollY, top=e=>{let t=0;for(;e;e=e.offsetParent)t+=e.offsetTop;return t;};
-    M={vh:$('.pin').offsetHeight,vw:innerWidth,ih:innerHeight,stage:stage.offsetHeight,
+    M={vh:$('.pin').offsetHeight-70,vw:innerWidth,ih:innerHeight,stage:stage.offsetHeight,
       tones:tones.map(e=>[top(e),e.classList.contains('dark')||e.tagName==='FOOTER']),
       drift:drift.map(top),about:[top(about),about.offsetHeight],words:words.map(w=>{const b=w.getBoundingClientRect();return b.top+y+b.left/innerWidth*40;})};
     last=-1;

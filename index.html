@@ -46,7 +46,7 @@ nav{position:fixed;inset:0 0 auto;z-index:9;color:var(--d);transition:color .25s
 nav::before,nav::after{content:"";position:absolute;inset:0 0 -14px;pointer-events:none;transition:opacity .2s}
 nav::before{background:linear-gradient(var(--l) 62%,rgba(207,202,225,0))}nav::after{background:linear-gradient(var(--d) 62%,rgba(27,30,41,0));opacity:0}
 nav.on-dark{color:var(--l)}nav.on-dark::before{opacity:0}nav.on-dark::after{opacity:1}
-nav.top::before,nav.top::after{opacity:0}
+nav.top::before{bottom:6px;background:linear-gradient(#cac5dc 72%,rgba(202,197,220,0))}nav.top:not(.strip)::before,nav.top::after{opacity:0}
 nav .wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
 nav b{font:800 20px Unbounded,sans-serif}nav b a{text-decoration:none}
 nav .links{display:flex;gap:22px;font-weight:700;font-size:15px}
@@ -58,34 +58,36 @@ nav .links a:hover{text-decoration:underline}
 <main>
 
 <style>
-/* Stage: LEN stays put, the words scroll past him. Navy words sit behind the photo; a lavender
-   copy, cut to his outline by one mask, sits on top. */
-.stage{position:relative;padding:0;--V:1vh;--H:calc(var(--V)*100);--W:calc(var(--H)*.6667);--x:calc(50vw - var(--W)*.53);--y:10px}
+/* Stage, bottom to top. The words are ordinary page content, so the phone scrolls them itself:
+   1 .photo   pinned: backdrop and LEN
+   2 .under   words in navy
+   3 .wall    pinned: the same backdrop with a LEN-shaped hole, so 2 only shows on him
+   4 .over    the same words, blended by difference: navy on the backdrop, lavender on him
+   Difference maths: #e4e0ff minus lavender = T-shirt navy, minus #15161e = lavender.
+   5 .veil    pinned: fades to navy at the end of the zoom */
+.stage{position:relative;padding:0;isolation:isolate;display:grid;--V:1vh;--H:calc(var(--V)*100);--W:calc(var(--H)*.6667);--x:calc(50vw - var(--W)*.53);--y:10px;--back:radial-gradient(ellipse 75% 72% at 54% 42%,#d1cce3 0,#cbc6dd 55%,#c0bbd2 100%)}
 @media(min-width:640px) and (orientation:landscape){.stage{--H:calc(var(--V)*130)}}
 @supports(height:1lvh){.stage{--V:1lvh}}
 .js .stage{height:calc(var(--V)*395)}
-.pin{position:sticky;top:0;height:calc(var(--V)*100);overflow:hidden;background:radial-gradient(ellipse 75% 72% at 54% 42%,#d1cce3 0,#cac5dc 50%,#b6b1c8 100%)}
-.scene,.ink{position:absolute;inset:0}
-.scene{transform-origin:50vw calc(var(--y) + var(--H)*.47);will-change:transform}
+.stage>*{grid-area:1/1}
+.pin{position:sticky;top:0;align-self:start;height:calc(var(--V)*100);overflow:hidden;pointer-events:none}
+.photo{z-index:1;background:var(--back)}.under{z-index:2;color:#15161e}.wall{z-index:3}.over{z-index:4;color:#e4e0ff;mix-blend-mode:difference}.veil{z-index:5;background:var(--d);opacity:0}
+.scene{position:absolute;inset:0;transform-origin:50vw calc(var(--y) + var(--H)*.47)}
 .scene img{position:absolute;left:var(--x);top:var(--y);width:var(--W);height:var(--H);max-width:none}
-.ink{pointer-events:none}
-.ink.a{color:var(--d)}
-.ink.b{inset:auto;left:var(--x);top:var(--y);width:var(--W);height:var(--H);overflow:hidden;color:var(--l);-webkit-mask:url(img/mask-figure.webp) 0 0/100% 100% no-repeat;mask:url(img/mask-figure.webp) 0 0/100% 100% no-repeat}
-.ink.b .flow{inset:auto;left:calc(var(--x)*-1);top:calc(var(--y)*-1);width:100vw;height:100%}
-.flow{position:absolute;inset:0;will-change:transform;font:800 9vw/1.02 Unbounded,sans-serif;letter-spacing:-.03em;text-align:center}
-.flow p{position:absolute;left:0;right:0;margin:0;transform:translateY(-50%)}
+.wall .scene{background:var(--back);-webkit-mask-image:linear-gradient(#000,#000),url(img/mask-figure.webp);mask-image:linear-gradient(#000,#000),url(img/mask-figure.webp);-webkit-mask-size:100% 100%,var(--W) var(--H);mask-size:100% 100%,var(--W) var(--H);-webkit-mask-position:0 0,var(--x) var(--y);mask-position:0 0,var(--x) var(--y);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:xor;mask-composite:exclude}
+.flow{position:relative;overflow:hidden;overflow:clip;pointer-events:none;font:800 9vw/1.02 Unbounded,sans-serif;letter-spacing:-.03em;text-align:center}
+.flow p{position:absolute;left:0;right:0;margin:0;transform:translateY(-50%);top:calc(var(--H)*.475 + var(--V)*80*var(--n))}
 .flow p span{display:block;white-space:nowrap}
 .flow{font-size:min(9.6vw,14.5vh)}
 .flow .name{font-size:min(41vw,50vh);line-height:.8;letter-spacing:-.02em;top:calc(var(--H)*.43)}
 html:not(.js) .flow p:not(.name){display:none}
-@media(max-height:480px) and (orientation:landscape){.flow .name{font-size:calc(var(--V)*38);top:calc(var(--V)*64)}.info p{font-size:14px}.info .second{display:none}.info .btn{min-height:44px;padding:0 16px;font-size:14px}}
-.veil{position:absolute;inset:0;background:var(--d);opacity:0;pointer-events:none}
-.info{position:absolute;z-index:2;left:0;right:0;top:0;height:0;font-weight:700}
+.info{position:absolute;z-index:6;left:0;right:0;top:0;height:0;font-weight:700}
 .info .wrap{display:flex;justify-content:space-between;padding-top:clamp(68px,16vh,150px)}
 .info .col{width:min(28vw,330px)}
 .info p{margin:0 0 14px;font-size:clamp(17px,1.7vw,22px);line-height:1.35}
 .info .row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
 .info .mail{display:inline-block;padding:8px 0;font-size:16px}
+@media(max-height:480px) and (orientation:landscape){.flow .name{font-size:calc(var(--V)*38);top:calc(var(--V)*64)}.info p{font-size:14px}.info .second{display:none}.info .btn{min-height:44px;padding:0 16px;font-size:14px}}
 @media(max-width:639px),(orientation:portrait){
  .flow{font-size:clamp(34px,9.6vw,90px)}.flow .name{font-size:min(39vw,calc(var(--H)*.205))}
  .info{color:var(--l)}
@@ -99,23 +101,25 @@ html:not(.js) .flow p:not(.name){display:none}
 </style>
 <section class="stage" id="top">
   <h1 class="sr">LEN, tech house and indie dance DJ from London</h1>
-  <div class="pin">
-    <div class="scene">
-      <div class="ink a" aria-hidden="true"><div class="flow">
-        <p class="name">LEN</p>
-        <p><span>Tech house</span><span>×</span><span>indie dance</span></p>
-        <p><span>Supported</span><span>The Menendez</span><span>Brothers</span><span>at E1 London</span></p>
-        <p><span>London clubs</span><span>now. Europe</span><span>in 2027.</span></p>
-      </div></div>
-      <img src="img/len-main.webp" alt="LEN looking over the top of his sunglasses, hands in his pockets" width="1200" height="1800" fetchpriority="high">
-      <div class="ink b" aria-hidden="true"><div class="flow"><p class="name">LEN</p></div></div>
-    </div>
-    <div class="info"><div class="wrap">
-      <div class="col"><p>Tech house × indie dance DJ, London</p><p class="second">Supported The Menendez Brothers at E1 London</p></div>
-      <div class="col"><div class="row"><a class="btn solid" href="#watch">Watch a set</a><a class="btn" href="#press">Press kit</a></div><a class="mail" href="mailto:contact.lensound@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20LEN">contact.lensound@gmail.com</a></div>
-    </div></div>
-    <div class="veil"></div>
+  <div class="pin photo"><div class="scene"><img src="img/len-main.webp" alt="LEN looking over the top of his sunglasses, hands in his pockets" width="1200" height="1800" fetchpriority="high"></div></div>
+  <div class="flow under" aria-hidden="true">
+    <p class="name">LEN</p>
+    <p style="--n:1"><span>Tech house</span><span>×</span><span>indie dance</span></p>
+    <p style="--n:2"><span>Supported</span><span>The Menendez</span><span>Brothers</span><span>at E1 London</span></p>
+    <p style="--n:3"><span>London clubs</span><span>now. Europe</span><span>in 2027.</span></p>
   </div>
+  <div class="pin wall" aria-hidden="true"><div class="scene"></div></div>
+  <div class="flow over" aria-hidden="true">
+    <p class="name">LEN</p>
+    <p style="--n:1"><span>Tech house</span><span>×</span><span>indie dance</span></p>
+    <p style="--n:2"><span>Supported</span><span>The Menendez</span><span>Brothers</span><span>at E1 London</span></p>
+    <p style="--n:3"><span>London clubs</span><span>now. Europe</span><span>in 2027.</span></p>
+  </div>
+  <div class="pin veil" aria-hidden="true"></div>
+  <div class="info"><div class="wrap">
+    <div class="col"><p>Tech house × indie dance DJ, London</p><p class="second">Supported The Menendez Brothers at E1 London</p></div>
+    <div class="col"><div class="row"><a class="btn solid" href="#watch">Watch a set</a><a class="btn" href="#press">Press kit</a></div><a class="mail" href="mailto:contact.lensound@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20LEN">contact.lensound@gmail.com</a></div>
+  </div></div>
 </section>
 
 <style>
@@ -296,16 +300,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
   // ---- Scroll motion ----
   const $=q=>document.querySelector(q), nav=$('nav'), stage=$('.stage');
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const flowA=$('.ink.a .flow'), STEP=.8;   // screens between lines
-  [...flowA.children].forEach((p,i)=>{if(i)p.style.top=`calc(var(--H)*.475 + var(--V)*${i*STEP*100})`;});
-  $('.ink.b').replaceChildren(flowA.cloneNode(true));
+  const STEP=.8;   // screens between lines, as in the CSS
   const flows=document.querySelectorAll('.flow'), rows=[...flows].map(f=>[...f.children].map(p=>[...p.querySelectorAll('span')]));
   if(!calm){
     document.documentElement.classList.add('js');
     document.querySelectorAll('.story p').forEach(p=>{p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<span class="wd">${esc(w)}</span>`).join(' ');});
   }
   const words=[...document.querySelectorAll('.wd')], drift=[...document.querySelectorAll('[data-drift]')], tones=[...document.querySelectorAll('section,footer')];
-  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), scene=$('.scene'), veil=$('.veil'), info=$('.info'), about=$('.about');
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), scenes=document.querySelectorAll('.scene'), veil=$('.veil'), info=$('.info'), about=$('.about');
   // Positions are measured once per layout, never while scrolling.
   let M={}, last=-1, idle=0, running=false;
   const put=(el,k,v)=>{if(el['_'+k]!==v){el['_'+k]=v;el.style[k]=v;}};
@@ -320,19 +322,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
     const y=scrollY; if(y===last) return false; last=y;
     const s=y/M.vh; let dark=false;
     if(!calm && y<M.stage){
-      const live=s<2.62;
-      flows.forEach((f,k)=>{
-        put(f,'visibility',live?'visible':'hidden'); if(!live) return;
-        f.style.transform=`translate3d(0,${-y}px,0)`;
-        rows[k].forEach((r,i)=>{const p=f.children[i], d=i*STEP-s, on=d<.78&&d>-.6;
-          put(p,'visibility',on?'inherit':'hidden'); if(!on) return;
-          put(p,'opacity',String(+(clamp((d+.6)/.16)*(i===rows[k].length-1?clamp((2.6-s)/.12):1)).toFixed(2)));
-          r.forEach((el,n)=>{el.style.transform=`translate3d(${((n%2?-1:1)*d*26).toFixed(2)}vw,0,0)`;});});});
+      // Sideways drift only: the browser does the vertical scrolling.
+      rows.forEach(f=>f.forEach((r,i)=>{const d=clamp(i*STEP-s,-1,1); r.forEach((el,n)=>put(el,'transform',`translate3d(${((n%2?-1:1)*d*22).toFixed(2)}vw,0,0)`));}));
       const out=s>.16; put(info,'visibility',out?'hidden':'visible');
-      if(!out){info.style.transform=`translate3d(0,${-y}px,0)`;put(info,'opacity',clamp(1-s/.16).toFixed(2));}
-      const z=clamp((s-2.5)/.43); put(scene,'transform',z?`scale(${(1+z*z*9).toFixed(3)})`:'none'); put(veil,'opacity',clamp((z-.34)/.4).toFixed(2)); dark=z>.42;
+      if(!out){put(info,'opacity',clamp(1-s/.16).toFixed(2));}
+      const z=clamp((s-2.5)/.43); scenes.forEach(e=>put(e,'transform',z?`scale(${(1+z*z*9).toFixed(3)})`:'none')); put(veil,'opacity',clamp((z-.34)/.4).toFixed(2)); dark=z>.42;
     }
-    nav.classList.toggle('top',s<2.9&&!calm||s<.1);
+    nav.classList.toggle('top',s<2.9&&!calm||s<.1); nav.classList.toggle('strip',s>.1&&s<2.54);
     if(y+32>=M.stage) for(const [t,d] of M.tones) if(t<=y+32) dark=d;
     nav.classList.toggle('on-dark',dark);
     if(calm) return true;

@@ -24,4 +24,4 @@ const { chromium } = require('playwright');
 ```
 
 ## The scrolling hero
-LEN stays fixed while the words scroll past. `img/len-main.webp` is the cut-out; `img/mask-figure.webp` is his outline, where letters turn lavender. Both must share the same framing, so replace them together. Edit the words in the `.ink.a .flow` block of `index.html`. Colours: `--l` lavender (backdrop), `--d` navy (T-shirt).
+LEN stays fixed while the words scroll past. `img/len-main.webp` is the cut-out; `img/mask-figure.webp` is his outline, where letters turn lavender. Both must share the same framing, so replace them together. Edit the words in both `.flow` blocks of `index.html` (they must be identical). Colours: `--l` lavender (backdrop), `--d` navy (T-shirt).

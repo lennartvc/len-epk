@@ -301,6 +301,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
   // ---- Scroll motion ----
   const $=q=>document.querySelector(q), nav=$('nav'), stage=$('.stage');
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const slide=matchMedia('(hover:hover) and (pointer:fine)').matches;
   const STEP=.8;   // screens between lines, as in the CSS
   const flows=document.querySelectorAll('.flow'), rows=[...flows].map(f=>[...f.children].map(p=>[...p.querySelectorAll('span')]));
   if(!calm){
@@ -323,8 +324,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
     const y=scrollY; if(y===last) return false; last=y;
     const s=y/M.vh; let dark=false;
     if(!calm && y<M.stage){
-      // Sideways drift only: the browser does the vertical scrolling.
-      rows.forEach(f=>f.forEach((r,i)=>{const d=clamp(i*STEP-s,-1,1); r.forEach((el,n)=>put(el,'transform',`translate3d(${((n%2?-1:1)*d*22).toFixed(2)}vw,0,0)`));}));
+      // The browser scrolls the words itself. Sideways drift is an extra for computers: on phones it costs smoothness.
+      if(slide) rows.forEach(f=>f.forEach((r,i)=>{const d=clamp(i*STEP-s,-1,1); r.forEach((el,n)=>put(el,'transform',`translate3d(${((n%2?-1:1)*d*22).toFixed(2)}vw,0,0)`));}));
       const out=s>.16; put(info,'visibility',out?'hidden':'visible');
       if(!out){put(info,'opacity',clamp(1-s/.16).toFixed(2));}
       const z=clamp((s-2.5)/.43); scenes.forEach(e=>put(e,'transform',z?`scale(${(1+z*z*9).toFixed(3)})`:'none')); put(veil,'opacity',clamp((z-.34)/.4).toFixed(2)); dark=z>.42;

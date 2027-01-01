@@ -61,7 +61,7 @@ nav .links a:hover{text-decoration:underline}
 /* Stage: LEN stays put, the words scroll past him. Two copies of the words: navy on the
    backdrop, lavender on the T-shirt. Masks cut from the photo decide which one shows. */
 .stage{position:relative;padding:0;--H:100vh;--H:100lvh;--W:calc(var(--H)*.6667);--x:calc(50vw - var(--W)*.53);--y:10px}
-@media(min-width:900px) and (orientation:landscape){.stage{--H:130vh;--H:130lvh}}
+@media(min-width:640px) and (orientation:landscape){.stage{--H:130vh;--H:130lvh}}
 .js .stage{height:410vh;height:410lvh}
 .pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:radial-gradient(ellipse 75% 72% at 54% 42%,#d1cce3 0,#cac5dc 50%,#b6b1c8 100%)}
 .scene,.ink{position:absolute;inset:0}
@@ -74,23 +74,24 @@ nav .links a:hover{text-decoration:underline}
 .flow p{position:absolute;left:0;right:0;margin:0;transform:translateY(-50%)}
 .flow p span{display:block;white-space:nowrap;will-change:transform}
 .flow{font-size:min(9.6vw,14.5vh)}
-.flow .name{font-size:min(41vw,50vh);line-height:.8;letter-spacing:-.02em}
+.flow .name{font-size:min(41vw,50vh);line-height:.8;letter-spacing:-.02em;top:calc(var(--H)*.43)}
 html:not(.js) .flow p:not(.name){display:none}
+@media(max-height:480px) and (orientation:landscape){.info p{font-size:14px}.info .second{display:none}.info .btn{min-height:44px;padding:0 16px;font-size:14px}}
 .veil{position:absolute;inset:0;background:var(--d);opacity:0;pointer-events:none}
 .info{position:absolute;z-index:2;left:0;right:0;top:0;height:0;font-weight:700}
-.info .wrap{display:flex;justify-content:space-between;padding-top:clamp(96px,16vh,150px)}
+.info .wrap{display:flex;justify-content:space-between;padding-top:clamp(68px,16vh,150px)}
 .info .col{width:min(28vw,330px)}
 .info p{margin:0 0 14px;font-size:clamp(17px,1.7vw,22px);line-height:1.35}
 .info .row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
 .info .mail{display:inline-block;padding:8px 0;font-size:16px}
-@media(max-width:899px),(orientation:portrait){
+@media(max-width:639px),(orientation:portrait){
  .flow{font-size:clamp(34px,9.6vw,90px)}.flow .name{font-size:min(39vw,calc(var(--H)*.205))}
  .info{color:var(--l)}
  .info .wrap{display:block;width:min(calc(var(--W)*.43),92vw);padding:calc(var(--H)*.515) 0 0;text-align:center}
  .info .col{width:auto}.info p{font-size:clamp(15px,4.2vw,24px);margin-bottom:10px}
  .info .row{justify-content:center;gap:8px;margin:14px 0 4px}
  .info .solid{background:var(--l);color:var(--d);border-color:var(--l)}
- .info .mail{font-size:clamp(14px,3.9vw,20px)}
+ .info .mail{font-size:clamp(12.5px,calc(var(--H)*.0195),20px);margin:0 -12px}
 }
 @media(max-height:640px) and (orientation:portrait){.info .second{display:none}}
 </style>

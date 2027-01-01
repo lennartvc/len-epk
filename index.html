@@ -12,98 +12,133 @@
 <meta property="og:image" content="https://lennartvc.github.io/len-epk/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LEN, tech house and indie dance DJ, London: black and white portrait in sunglasses">
+<meta property="og:image:alt" content="LEN, tech house and indie dance DJ, London: portrait looking over his sunglasses, on lavender">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c3bed5">
+<link rel="preload" as="image" href="img/len-main.webp">
 <link rel="canonical" href="https://lennartvc.github.io/len-epk/">
 <style>
 @font-face{font-family:Unbounded;font-weight:600 800;font-display:swap;src:url(fonts/unbounded-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#fff6ef,#160a0e);--ink:light-dark(#2a0f17,#fbe9e1);--soft:light-dark(#6b4a52,#c9a9ae);--coral:#ff5a3c;--plum:light-dark(#2a0f17,#2a0f17);--sun:#ffc93c;--card:light-dark(#ffffff,#22111a);--line:light-dark(#f0d9cf,#3a1f29)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--l:#cfcae1;--l2:#dcd8ea;--d:#1b1e29;--d2:#272b39;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.05;margin:0}
-h2{font-size:clamp(28px,4.5vw,44px);margin-bottom:20px}
-a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-section{padding:clamp(56px,8vw,96px) 0}html{scroll-padding-top:72px;scroll-behavior:smooth}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;cursor:pointer;font:700 16px Manrope,sans-serif;background:none;color:inherit}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--l)}
+body{margin:0;background:var(--l);color:var(--d);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(40px,10.5vw,132px);margin-bottom:clamp(22px,4vw,48px);white-space:nowrap;will-change:transform}
+a{color:inherit;text-underline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(72px,11vw,150px) 0;--bg:var(--l);--ink:var(--d);--soft:#4a4d60;--line:rgba(27,30,41,.24);background:var(--bg);color:var(--ink);overflow-x:clip}
+section.dark,footer{--bg:var(--d);--ink:var(--l);--soft:#a5a2b8;--line:rgba(207,202,225,.22)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lead{color:var(--soft);max-width:60ch;margin:0 0 28px}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fbe9e1}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
-nav b{font-family:Unbounded,sans-serif;font-size:20px;color:var(--coral)}
-nav .links{display:flex;gap:clamp(10px,3vw,18px);overflow-x:auto;margin-left:auto;font-weight:600;font-size:15px}
-nav .links a{text-decoration:none;white-space:nowrap;padding:8px 0;flex:none}
-nav .links a:hover{color:var(--sun)}
-@media(max-width:480px){nav b{display:none}nav .links{margin-left:0;font-size:12.5px;gap:0;width:100%;justify-content:space-between}}
+nav{position:fixed;inset:0 0 auto;z-index:9;color:var(--d);transition:color .25s}
+nav::before,nav::after{content:"";position:absolute;inset:0 0 -14px;pointer-events:none;transition:opacity .2s}
+nav::before{background:linear-gradient(var(--l) 62%,rgba(207,202,225,0))}nav::after{background:linear-gradient(var(--d) 62%,rgba(27,30,41,0));opacity:0}
+nav.on-dark{color:var(--l)}nav.on-dark::before{opacity:0}nav.on-dark::after{opacity:1}
+nav.top::before,nav.top::after{opacity:0}
+nav .wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+nav b{font:800 20px Unbounded,sans-serif}nav b a{text-decoration:none}
+nav .links{display:flex;gap:22px;font-weight:700;font-size:15px}
+nav .links a{text-decoration:none;white-space:nowrap;padding:12px 0}
+nav .links a:hover{text-decoration:underline}
+@media(max-width:560px){nav b{display:none}nav .links{width:100%;justify-content:space-between;gap:0;font-size:12.5px}}
 </style>
-<nav><div class="wrap"><b>LEN</b><div class="links"><a href="#watch">Watch</a><a href="#music">Listen</a><a href="#gigs">Played at</a><a href="#about">About</a><a href="#press">Press kit</a><a href="#booking">Booking</a></div></div></nav>
-
-<style>
-.hero{background:var(--coral);color:var(--plum);padding:0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:end;min-height:min(80vh,720px)}
-.hero .txt{align-self:center;padding:48px 0}
-.hero h1{font-size:clamp(84px,17vw,210px);font-weight:800;letter-spacing:-.02em;margin-left:-.04em}
-.hero .role{font:700 clamp(19px,2.3vw,26px)/1.3 Manrope,sans-serif;margin:16px 0 6px}
-.hero .line{font-size:18px;max-width:30em;margin:0}
-.hero .proof{font-weight:700;margin:16px 0 24px;font-size:15px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero .solid{background:var(--plum);color:var(--sun);border-color:var(--plum)}
-.hero .mailto{display:inline-block;margin-top:18px;font-weight:700;text-underline-offset:4px;padding:6px 0}
-.hero img{display:block;width:100%;height:auto;max-height:720px;object-fit:contain;object-position:bottom}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:0;min-height:0}.hero .txt{padding:28px 0 0;position:relative}.hero h1{font-size:26vw}.hero .proof{margin:12px 0 18px}.hero img{width:92%;margin:8px auto 0;aspect-ratio:1/.92;object-fit:cover;object-position:top}}
-</style>
+<nav class="top" aria-label="Sections"><div class="wrap"><b><a href="#top">LEN</a></b><div class="links"><a href="#watch">Watch</a><a href="#music">Listen</a><a href="#gigs">Played at</a><a href="#about">About</a><a href="#press">Press kit</a><a href="#booking">Booking</a></div></div></nav>
 <main>
-<header class="hero" id="top"><div class="wrap">
-  <div class="txt">
-    <h1>LEN</h1>
-    <p class="role">Tech house × indie dance · London</p>
-    <p class="line">Melodic, vocal-led sets that keep a room moving and smiling.</p>
-    <p class="proof">Supported The Menendez Brothers at E1 London</p>
-    <div class="cta"><a class="btn solid" href="#watch">Watch a set</a><a class="btn" href="#press">Press kit</a></div>
-    <a class="mailto" href="mailto:contact.lensound@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20LEN">contact.lensound@gmail.com</a>
-  </div>
-  <img src="img/len-cutout.webp" alt="Black and white portrait of LEN in sunglasses" width="1100" height="1192">
-</div></header>
 
 <style>
-.watch{background:var(--plum);color:#fbe9e1;padding-top:clamp(40px,6vw,72px)}
-.watch .lead{color:#c9a9ae;margin:-6px 0 24px}
-.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
-.v{margin:0}
-.v .frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#3a1f29}
+/* Stage: LEN stays put, the words scroll past him. Two copies of the words: navy on the
+   backdrop, lavender on the T-shirt. Masks cut from the photo decide which one shows. */
+.stage{position:relative;padding:0;--H:100vh;--H:100lvh;--W:calc(var(--H)*.6667);--x:calc(50vw - var(--W)*.53);--y:10px}
+@media(min-width:900px) and (orientation:landscape){.stage{--H:130vh;--H:130lvh}}
+.js .stage{height:410vh;height:410lvh}
+.pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:radial-gradient(ellipse 75% 72% at 54% 42%,#d1cce3 0,#cac5dc 50%,#b6b1c8 100%)}
+.scene,.ink{position:absolute;inset:0}
+.scene{transform-origin:50vw calc(var(--y) + var(--H)*.47);will-change:transform}
+.scene img{position:absolute;left:var(--x);top:var(--y);width:var(--W);height:var(--H);max-width:none}
+.ink{pointer-events:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.ink.a{color:var(--d);-webkit-mask-image:linear-gradient(#000,#000),url(img/mask-block.webp);mask-image:linear-gradient(#000,#000),url(img/mask-block.webp);-webkit-mask-size:100% 100%,var(--W) var(--H);mask-size:100% 100%,var(--W) var(--H);-webkit-mask-position:0 0,var(--x) var(--y);mask-position:0 0,var(--x) var(--y);-webkit-mask-composite:xor;mask-composite:exclude}
+.ink.b{color:var(--l);-webkit-mask-image:url(img/mask-shirt.webp);mask-image:url(img/mask-shirt.webp);-webkit-mask-size:var(--W) var(--H);mask-size:var(--W) var(--H);-webkit-mask-position:var(--x) var(--y);mask-position:var(--x) var(--y)}
+.flow{position:absolute;inset:0;will-change:transform;font:800 9vw/1.02 Unbounded,sans-serif;letter-spacing:-.03em;text-align:center}
+.flow p{position:absolute;left:0;right:0;margin:0;transform:translateY(-50%)}
+.flow p span{display:block;white-space:nowrap;will-change:transform}
+.flow{font-size:min(9.6vw,14.5vh)}
+.flow .name{font-size:min(41vw,50vh);line-height:.8;letter-spacing:-.02em}
+html:not(.js) .flow p:not(.name){display:none}
+.veil{position:absolute;inset:0;background:var(--d);opacity:0;pointer-events:none}
+.info{position:absolute;z-index:2;left:0;right:0;top:0;height:0;font-weight:700}
+.info .wrap{display:flex;justify-content:space-between;padding-top:clamp(96px,16vh,150px)}
+.info .col{width:min(28vw,330px)}
+.info p{margin:0 0 14px;font-size:clamp(17px,1.7vw,22px);line-height:1.35}
+.info .row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.info .mail{display:inline-block;padding:8px 0;font-size:16px}
+@media(max-width:899px),(orientation:portrait){
+ .flow{font-size:clamp(34px,9.6vw,90px)}.flow .name{font-size:min(39vw,calc(var(--H)*.205))}
+ .info{color:var(--l)}
+ .info .wrap{display:block;width:min(calc(var(--W)*.43),92vw);padding:calc(var(--H)*.515) 0 0;text-align:center}
+ .info .col{width:auto}.info p{font-size:clamp(15px,4.2vw,24px);margin-bottom:10px}
+ .info .row{justify-content:center;gap:8px;margin:14px 0 4px}
+ .info .solid{background:var(--l);color:var(--d);border-color:var(--l)}
+ .info .mail{font-size:clamp(14px,3.9vw,20px)}
+}
+@media(max-height:640px) and (orientation:portrait){.info .second{display:none}}
+</style>
+<section class="stage" id="top">
+  <h1 class="sr">LEN, tech house and indie dance DJ from London</h1>
+  <div class="pin">
+    <div class="scene">
+      <img src="img/len-main.webp" alt="LEN looking over the top of his sunglasses, hands in his pockets" width="1200" height="1800" fetchpriority="high">
+      <div class="ink a" aria-hidden="true"><div class="flow">
+        <p class="name">LEN</p>
+        <p><span>Tech house</span><span>×</span><span>indie dance</span></p>
+        <p><span>Supported</span><span>The Menendez</span><span>Brothers</span><span>at E1 London</span></p>
+        <p><span>London clubs</span><span>now. Europe</span><span>in 2027.</span></p>
+      </div></div>
+      <div class="ink b" aria-hidden="true"></div>
+    </div>
+    <div class="info"><div class="wrap">
+      <div class="col"><p>Tech house × indie dance DJ, London</p><p class="second">Melodic, vocal-led sets that keep a room moving and smiling.</p></div>
+      <div class="col"><div class="row"><a class="btn solid" href="#watch">Watch a set</a><a class="btn second" href="#press">Press kit</a></div><a class="mail" href="mailto:contact.lensound@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20LEN">contact.lensound@gmail.com</a></div>
+    </div></div>
+    <div class="veil"></div>
+  </div>
+</section>
+
+<style>
+.watch{padding-top:clamp(40px,6vw,90px)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.v{margin:0}.v .frame{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--d2);display:grid;place-items:center;color:var(--soft);text-decoration:none;font-weight:700}
 .v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.v figcaption{margin-top:8px;font-weight:700;font-size:15px}
-.v figcaption span{display:block;color:#c9a9ae;font-weight:600;font-size:13px}
+.v figcaption{margin-top:12px;font-weight:700;font-size:19px;line-height:1.3}
+.v figcaption span{display:block;color:var(--soft);font-weight:600;font-size:15px;margin-top:3px}
 @media(max-width:760px){.vgrid{grid-template-columns:1fr}}
 </style>
-<section class="watch" id="watch"><div class="wrap">
-  <h2>Watch</h2>
+<section class="watch dark" id="watch"><div class="wrap">
+  <h2 data-drift="1">Watch</h2>
   <p class="lead">One set per sound. More on <a href="https://www.youtube.com/@len_sound" rel="noopener" target="_blank">YouTube</a>.</p>
   <div class="vgrid" id="vgrid"></div>
 </div></section>
 
 <style>
-.music{background:var(--bg);color:var(--ink)}
-.music .lead{color:var(--soft);max-width:60ch;margin:-6px 0 28px}
-.player{border-radius:20px;overflow:hidden;background:var(--card);margin-bottom:24px}
-.player iframe{display:block;width:100%;height:166px;border:0}
-.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-.chan a{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:18px;background:var(--card);text-decoration:none;border:2px solid var(--line);min-height:120px}
-.chan a[hidden]{display:none}
-.chan a:hover{border-color:var(--coral)}
-.chan b{font-family:Unbounded,sans-serif;font-size:20px}
-.chan span{color:var(--soft);font-size:15px}
+.music{padding-top:0}
+.player{border-radius:6px;overflow:hidden;margin-bottom:8px}.player iframe{display:block;width:100%;height:166px;border:0}
+.chan a{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.chan a[hidden]{display:none}.chan a:hover b{text-decoration:underline}
+.chan b{font:800 clamp(20px,3vw,34px)/1.2 Unbounded,sans-serif;letter-spacing:-.02em}.chan span{color:var(--soft);font-weight:600}
 </style>
-<section class="music" id="music"><div class="wrap">
-  <h2>Listen</h2>
+<section class="music dark" id="music"><div class="wrap">
+  <h2 data-drift="1">Listen</h2>
   <p class="lead">Tech house mix, plus the EXT Radio guest show from October 2026.</p>
   <div class="player" id="player" hidden></div>
   <div class="chan">
@@ -113,41 +148,37 @@ nav .links a:hover{color:var(--sun)}
 </div></section>
 
 <style>
-.gigs{background:var(--card);border-block:1px solid var(--line)}
-.gigs ul{list-style:none;margin:0;padding:0;max-width:860px;border-top:2px solid var(--ink)}
-.gigs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
-.gigs li b{font-size:18px;font-weight:700}
-.gigs li .w{grid-column:1;color:var(--soft);font-size:14px;font-weight:600}
-.gigs li .g{grid-column:2;grid-row:1;color:var(--soft);font-size:14px;font-weight:600;text-align:right}
-.gigs .when{color:var(--soft);font-weight:600;font-size:14px;margin-left:8px}
-#upcoming{margin:0 0 20px;padding:14px 18px;border-radius:14px;background:var(--coral);color:var(--plum);font-weight:700;max-width:860px}
-.gigs li .yt{grid-column:2;grid-row:2;font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px;text-align:right}
+.gigs ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.gigs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:baseline;padding:clamp(16px,2.2vw,28px) 0;border-bottom:1px solid var(--line)}
+.gigs li b{font:800 clamp(20px,3.6vw,44px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em}
+.gigs li .when,.gigs li .g,.gigs li .w{color:var(--soft);font-weight:600;font-size:15px;line-height:1.45}
+.gigs li .w{grid-column:1;max-width:46ch}.gigs li .when{text-align:right}
+.gigs li .yt{grid-column:2;text-align:right;font-weight:700;font-size:15px}
+#upcoming{margin:0 0 20px;padding:14px 18px;background:var(--ink);color:var(--bg);font-weight:700}
 </style>
 <section class="gigs" id="gigs"><div class="wrap">
-  <h2>Played at</h2>
-    <div id="upcoming" hidden></div>
-    <ul id="giglist"></ul>
+  <h2 data-drift="1">Played at</h2>
+  <div id="upcoming" hidden></div>
+  <ul id="giglist"></ul>
 </div></section>
 
 <style>
-.about .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
-.about p{font-size:17px;max-width:65ch;margin:0 0 16px}
-.facts{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;align-self:start}
-.short{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-.short small{color:var(--soft);font-weight:600;display:block;margin-bottom:6px}
-.short.first{margin-top:0;border-top:0;padding-top:0}
-.copy{min-height:44px;padding:0 16px;font-size:14px;margin-top:10px}
-@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+.about{padding-top:0}
+.story p{font:700 clamp(23px,3.7vw,46px)/1.28 Manrope,sans-serif;letter-spacing:-.015em;margin:0 0 .9em;max-width:25em}
+.bios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-top:clamp(32px,5vw,64px);border-top:2px solid var(--ink);padding-top:24px}
+.bios small{display:block;color:var(--soft);font-weight:600;font-size:15px;margin-bottom:6px}
+.copy{min-height:44px;padding:0 16px;font-size:14px;margin-top:12px}.msg{font-weight:700;margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:760px){.bios{grid-template-columns:1fr}}
 </style>
 <section class="about" id="about"><div class="wrap">
-  <div>
-    <h2>About</h2>
+  <h2 data-drift="1">About</h2>
+  <div class="story">
     <p>LEN is a London-based DJ, originally from Germany, playing where tech house meets indie dance: vocal hooks, driving grooves and a melodic, uplifting feel.</p>
-    <p>In December 2026 he supported The Menendez Brothers at E1 London, playing the White Studio for LSA Records. The same month he went live on MISSION Radio with an hour of indie dance, after a guest show for EXT Radio in October. He has also played Simmons and Bread and Butter in Shoreditch, Folklore in Hoxton and poolside at Ryan Lolas in Ibiza.</p>
+    <p>In December 2026 he supported The Menendez Brothers at E1 London, playing the White Studio for LSA Records. The same month he went live on MISSION Radio with an hour of indie dance, after a guest show for EXT Radio in October.</p>
     <p>He speaks English and German, and is available for clubs, residencies and events in London and festivals across Europe in 2027.</p>
   </div>
-  <aside class="facts">
-    <div class="short first"><small>Short bio, for listings</small>
+  <div class="bios">
+    <div class="short"><small>Short bio, for listings</small>
       <span id="shortbio">LEN is a London-based DJ, originally from Germany, playing melodic, uplifting and vocal-led tech house and indie dance.</span><br>
       <button class="btn copy" data-copy="shortbio" data-label="Copy short bio" type="button">Copy short bio</button><div class="msg" aria-live="polite"></div>
     </div>
@@ -155,27 +186,26 @@ nav .links a:hover{color:var(--sun)}
       <span id="shortbio-de">LEN ist ein in London lebender DJ aus Deutschland. Er spielt melodischen, mitreißenden Tech House und Indie Dance mit starken Vocals.</span><br>
       <button class="btn copy" data-copy="shortbio-de" data-label="Kurzbio kopieren" type="button">Kurzbio kopieren</button><div class="msg" aria-live="polite"></div>
     </div>
-  </aside>
+  </div>
 </div></section>
 
 <style>
-.press{background:var(--card);border-block:1px solid var(--line)}
-.press .lead{color:var(--soft);max-width:60ch;margin:-6px 0 24px}
-.shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.shots a{text-decoration:none;font-weight:700;font-size:15px}
-.shots img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:8px;background:var(--coral)}
-.shots span{display:block;color:var(--soft);font-weight:600;font-size:13px}
-.kit{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 34px}
-.kit .solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.press dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;max-width:860px}
+.shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.shots a{text-decoration:none;font-weight:700;font-size:15px;line-height:1.4}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:6px;margin-bottom:10px;background:var(--l)}
+.shots span{display:block;color:var(--soft);font-weight:600;font-size:14px}
+.kit{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 40px}
+.press dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 28px;max-width:860px}
 .press dt{color:var(--soft);font-weight:600}.press dd{margin:0;font-weight:700}
-@media(max-width:760px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.shots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="press" id="press"><div class="wrap">
-  <h2>Press kit</h2>
+<section class="press dark" id="press"><div class="wrap">
+  <h2 data-drift="1">Press kit</h2>
   <p class="lead">Tap a photo for the full-size file, for event listings and artwork. Studio photos by Jesus Gomez (<a href="https://www.instagram.com/bysumex" rel="noopener" target="_blank">@bysumex</a>); please credit.</p>
   <div class="shots">
-    <a href="press/LEN-portrait-sunglasses.jpg" download><img src="img/LEN-portrait-sunglasses-thumb.webp" alt="LEN in sunglasses, head and shoulders" loading="lazy">Portrait<span>JPG, vertical</span></a>
+    <a href="press/LEN-portrait-shades-down.jpg" download><img src="img/LEN-portrait-shades-down-thumb.webp" alt="LEN looking over his sunglasses, hands in pockets" loading="lazy">Main portrait<span>JPG, vertical</span></a>
+    <a href="press/LEN-portrait-sunglasses.jpg" download><img src="img/LEN-portrait-sunglasses-thumb.webp" alt="LEN in sunglasses, head and shoulders" loading="lazy">Close-up<span>JPG, vertical</span></a>
     <a href="press/LEN-cutout.png" download><img src="img/len-cutout.webp" alt="LEN cut out from the background, black and white" loading="lazy">Cut-out<span>PNG, transparent</span></a>
     <a href="press/LEN-live-E1-London.jpg" download><img src="img/LEN-live-E1-London-thumb.webp" alt="LEN playing CDJs at E1 London in red light" loading="lazy" style="object-position:center">Live at E1 London<span>JPG, vertical</span></a>
     <a href="press/LEN-portrait-dark.jpg" download><img src="img/LEN-portrait-dark-thumb.webp" alt="LEN smiling, dark background" loading="lazy">Portrait, dark<span>JPG, vertical</span></a>
@@ -189,35 +219,31 @@ nav .links a:hover{color:var(--sun)}
 </div></section>
 
 <style>
-.booking{background:var(--coral);color:var(--plum)}
-.booking .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
-.booking .mail{font:700 clamp(16px,4.1vw,26px)/1.25 Manrope,system-ui,sans-serif;white-space:nowrap;text-decoration:none;display:block;margin:8px 0 18px}
+.booking{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 80% at 72% 45%,#d1cce3 0,#cac5dc 55%,#b6b1c8 100%)}
+.booking .wrap{position:relative;min-height:min(86vh,760px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.booking h2{font-size:clamp(40px,8.4vw,108px)}
+.booking p{font-size:19px;font-weight:600;max-width:24em;margin:0 0 22px}
+.booking .mailto{display:block;width:max-content;font:700 clamp(18px,2.5vw,32px)/1.25 Manrope,sans-serif;white-space:nowrap;margin:0 0 22px}
 .booking .row{display:flex;flex-wrap:wrap;gap:12px}
-.booking .solid{background:var(--plum);color:var(--sun);border-color:var(--plum)}
-.booking p{font-size:17px;max-width:44ch;margin:0}
-.msg{font-weight:700;margin-top:8px;overflow-wrap:anywhere}
-@media(max-width:760px){.booking .wrap{grid-template-columns:1fr}}
-@media(min-width:761px){.booking .mail{font-size:clamp(18px,2.4vw,26px)}}
+.booking img{position:absolute;right:clamp(-60px,2vw,40px);top:0;height:135%;width:auto;max-width:none}
+.booking{padding:0}
+@media(max-width:760px){.booking .wrap{min-height:0;padding-top:72px;display:block}.booking img{position:static;display:block;height:auto;width:118%;margin:10px 0 -48% -12%}}
 </style>
 <section class="booking" id="booking"><div class="wrap">
-  <div>
-    <h2>Booking</h2>
-    <p>Clubs, bars, residencies and events in London, and festivals across Europe in 2027.</p>
-  </div>
-  <div>
-    <a class="mail" href="mailto:contact.lensound@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20LEN" id="mail">contact.lensound@gmail.com</a>
-    <div class="row"><a class="btn solid" href="mailto:contact.lensound@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20LEN">Email LEN</a><button class="btn" type="button" data-copy="mail">Copy email</button></div>
-    <div class="msg" aria-live="polite"></div>
-  </div>
+  <h2 data-drift=".5">Book LEN</h2>
+  <p>Clubs, bars, residencies and events in London, and festivals across Europe in 2027.</p>
+  <a class="mailto" href="mailto:contact.lensound@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20LEN" id="mail">contact.lensound@gmail.com</a>
+  <div class="row"><a class="btn solid" href="mailto:contact.lensound@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20LEN">Email LEN</a><button class="btn" type="button" data-copy="mail">Copy email</button></div>
+  <div class="msg" aria-live="polite"></div>
+  <img src="img/len-main.webp" alt="" loading="lazy" width="1200" height="1800">
 </div></section>
+</main>
 
 <style>
-footer{background:var(--plum);color:#c9a9ae;padding:28px 0;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:#fbe9e1}
+footer{background:var(--bg);color:var(--ink);padding:28px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 </style>
-</main>
-<footer><div class="wrap"><span>© LEN · London</span><span><a href="https://soundcloud.com/len_sound">SoundCloud</a> · <a href="https://www.instagram.com/len_sound">Instagram</a> · <a href="https://www.youtube.com/@len_sound">YouTube</a></span></div></footer>
+<footer><div class="wrap"><span>© LEN, London. Studio photos: Jesus Gomez</span><span><a href="https://soundcloud.com/len_sound">SoundCloud</a> · <a href="https://www.instagram.com/len_sound">Instagram</a> · <a href="https://www.youtube.com/@len_sound">YouTube</a></span></div></footer>
 
 <script>
 {
@@ -242,18 +268,18 @@ footer a{color:#fbe9e1}
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('giglist').innerHTML=gigs.map(([v,w,g,y,d])=>
-    `<li><b>${esc(v)}${d?`<span class="when">${esc(d)}</span>`:''}</b><span class="g">${esc(g)}</span><span class="w">${esc(w)}</span>${y?`<a class="yt" href="https://www.youtube.com/watch?v=${esc(y)}" rel="noopener" target="_blank" aria-label="Watch set: ${esc(v)} (YouTube)">Watch set</a>`:''}</li>`).join('');
+    `<li><b>${esc(v)}</b><span class="when">${esc(d||'')}</span><span class="w">${esc(g)}. ${esc(w)}</span>${y?`<a class="yt" href="https://www.youtube.com/watch?v=${esc(y)}" rel="noopener" target="_blank" aria-label="Watch set: ${esc(v)} (YouTube)">Watch set</a>`:''}</li>`).join('');
 
   if(upcoming.length){const u=document.getElementById('upcoming');u.innerHTML='Next: '+upcoming.map(([n,w,d])=>`${esc(n)}, ${esc(w)} · ${esc(d)}`).join(' &nbsp;|&nbsp; ');u.hidden=false;}
   // Live SoundCloud player: only where embeds are allowed (e.g. GitHub Pages / your own domain).
   // Inside the claude.ai viewer, third-party players are blocked, so the link cards are shown instead.
   const host=location.hostname;
   const canEmbed=host && !/claude|anthropic/i.test(host);
-  const fig=([id,t,w])=>`<figure class="v">${canEmbed?`<div class="frame">`:''}${canEmbed?`<iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0" title="${esc(t)} — ${esc(w)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:''}<figcaption><a href="https://www.youtube.com/watch?v=${esc(id)}" rel="noopener" target="_blank">${esc(t)}</a><span>${esc(w)}</span></figcaption></figure>`;
+  const fig=([id,t,w])=>{const u=`https://www.youtube.com/watch?v=${esc(id)}`;return `<figure class="v">${canEmbed?`<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0" title="${esc(t)}, ${esc(w)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:`<a class="frame" href="${u}" rel="noopener" target="_blank">Play on YouTube</a>`}<figcaption><a href="${u}" rel="noopener" target="_blank">${esc(t)}</a><span>${esc(w)}</span></figcaption></figure>`;};
   document.getElementById('vgrid').innerHTML=vids.map(fig).join('');
   if(canEmbed){
     const p=document.getElementById('player');
-    p.innerHTML='<iframe title="LEN tech house mix on SoundCloud" allow="autoplay" loading="lazy" src="https://w.soundcloud.com/player/?url='+encodeURIComponent('https://soundcloud.com/len_sound/tech_house')+'&color=%23ff5a3c&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_playcount=false&show_reposts=false&visual=false"></iframe>';
+    p.innerHTML='<iframe title="LEN tech house mix on SoundCloud" allow="autoplay" loading="lazy" src="https://w.soundcloud.com/player/?url='+encodeURIComponent('https://soundcloud.com/len_sound/tech_house')+'&color=%231b1e29&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_playcount=false&show_reposts=false&visual=false"></iframe>';
     p.hidden=false;document.getElementById('mixcard').hidden=true;
   }
 
@@ -263,6 +289,40 @@ footer a{color:#fbe9e1}
     try{await navigator.clipboard.writeText(t);const ok=b.closest('[lang=de]')?'Kopiert':'Copied';b.textContent=ok;const g=b.parentElement.querySelector('.msg')||b.parentElement.parentElement.querySelector('.msg');if(g){g.textContent=ok;setTimeout(()=>g.textContent='',1800);}setTimeout(()=>b.textContent=b.dataset.label||'Copy email',1800);}
     catch(e){const m=b.parentElement.querySelector('.msg')||b.parentElement.parentElement.querySelector('.msg');if(m)m.textContent='Select and copy: '+t;}
   }));
+
+  // ---- Scroll motion ----
+  const $=q=>document.querySelector(q), nav=$('nav'), stage=$('.stage');
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const flowA=$('.ink.a .flow'), STEP=.8;   // screens between lines
+  [...flowA.children].forEach((p,i)=>p.style.top=`calc(var(--H)*${i?.475:.43} + ${i*STEP*100}lvh)`);
+  $('.ink.b').append(flowA.cloneNode(true));
+  const flows=document.querySelectorAll('.flow'), rows=[...flows].map(f=>[...f.children].map(p=>[...p.querySelectorAll('span')]));
+  if(!calm){
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.story p').forEach(p=>{p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<span class="wd">${esc(w)}</span>`).join(' ');});
+  }
+  const words=[...document.querySelectorAll('.wd')], drift=[...document.querySelectorAll('[data-drift]')], tones=[...document.querySelectorAll('section,footer')];
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), scene=$('.scene'), veil=$('.veil'), info=$('.info');
+  let queued=false;
+  const draw=()=>{
+    queued=false;
+    const y=scrollY, vh=$('.pin').offsetHeight, vw=innerWidth, s=y/vh;
+    let dark=false;
+    if(!calm && y<stage.offsetHeight){
+      flows.forEach((f,k)=>{f.style.transform=`translate3d(0,${-y}px,0)`;
+        rows[k].forEach((r,i)=>{const d=clamp(i*STEP-s,-1,1);f.children[i].style.opacity=clamp((d+.42)/.16);r.forEach((el,n)=>el.style.transform=`translate3d(${(n%2?-1:1)*d*26}vw,0,0)`);});});
+      info.style.transform=`translate3d(0,${-y}px,0)`;info.style.opacity=clamp(1-s/.16);info.style.visibility=s>.16?'hidden':'visible';
+      const z=clamp((s-2.5)/.52);scene.style.transform=`scale(${1+z*z*9})`;veil.style.opacity=clamp((z-.5)/.4);dark=z>.55;
+    }
+    nav.classList.toggle('top',s<2.99&&!calm||s<.1);
+    if(y+32>=stage.offsetHeight){const t=tones.findLast?tones.findLast(e=>e.getBoundingClientRect().top<=32):tones.filter(e=>e.getBoundingClientRect().top<=32).pop();dark=!!t&&(t.classList.contains('dark')||t.tagName==='FOOTER');}
+    nav.classList.toggle('on-dark',dark);
+    if(calm) return;
+    drift.forEach(h=>{const r=h.parentNode.getBoundingClientRect().top+0, t=clamp((h.offsetTop+r)/innerHeight,-.2,1);h.style.transform=`translate3d(${+h.dataset.drift*Math.max(0,t-.25)*22}vw,0,0)`;});
+    words.forEach(w=>{const r=w.getBoundingClientRect();if(r.top<innerHeight*1.1&&r.bottom>-50){const k=clamp((innerHeight*.9-r.top-r.left/vw*40)/(innerHeight*.24));w.style.opacity=.34+.66*k;}});
+  };
+  const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw);}};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
 }
 </script>
 </body>

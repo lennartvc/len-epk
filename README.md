@@ -22,3 +22,6 @@ const { chromium } = require('playwright');
   await p.goto('file://' + process.cwd() + '/onepager.html'); await p.waitForTimeout(2000);
   await p.pdf({ path: 'LEN-EPK.pdf', format: 'A4', printBackground: true, preferCSSPageSize: true }); await b.close(); })();
 ```
+
+## The scrolling hero
+LEN stays fixed while the words scroll past. `img/len-main.webp` is the cut-out; `img/mask-shirt.webp` and `img/mask-block.webp` decide where letters turn lavender (on the shirt) or hide (behind his head). All three must share the same framing, so replace them together. Edit the words in the `.ink.a .flow` block of `index.html`. Colours: `--l` lavender (backdrop), `--d` navy (T-shirt).
